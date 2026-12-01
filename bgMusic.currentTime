@@ -1,0 +1,32 @@
+const bgMusic = document.getElementById("bgMusic");
+let musicPlaying = false;
+
+function toggleMusic() {
+  const btn = document.getElementById("musicBtn");
+
+  if (!musicPlaying) {
+    bgMusic.volume = 0.35;
+
+    bgMusic.play()
+      .then(() => {
+        musicPlaying = true;
+        btn.textContent = "♫ Stop music";
+      })
+      .catch(() => {
+        btn.textContent = "Tap to play music";
+      });
+
+  } else {
+    bgMusic.pause();
+    musicPlaying = false;
+    btn.textContent = "♫ Play soft music";
+  }
+}
+
+function stopMusic() {
+  bgMusic.pause();
+  bgMusic.currentTime = 0;
+  musicPlaying = false;
+  document.getElementById("musicBtn").textContent =
+    "♫ Play soft music";
+}
